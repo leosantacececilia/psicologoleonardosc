@@ -204,7 +204,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .training { margin-top: 8px; max-width: 38rem; }
 .training h3 { font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--label); padding-bottom: 8px; }
 .training ul { border-top: 2px solid var(--ink); }
-.training li { display: grid; grid-template-columns: 3.6rem 1fr; gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--line); font-size: 1rem; }
+.training li { display: block; padding-block: 12px; border-bottom: 1px solid var(--line); font-size: 1rem; }
 .training time { font-family: var(--display); font-weight: 800; font-size: 1.1rem; line-height: 1.45; color: var(--em); font-variant-numeric: tabular-nums; }
 .training small { display: block; color: var(--ink-3); font-size: .86rem; }
 @media (max-width: 860px) {
