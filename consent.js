@@ -59,7 +59,7 @@
     div.setAttribute('role', 'region'); div.setAttribute('aria-label', 'Aviso de cookies');
     div.innerHTML =
       '<p>Uso cookies de estatística (Google Analytics) só para entender quais páginas ajudam mais. ' +
-      'Nada do que você conversa comigo em sessão passa por aqui. ' +
+      '<span class="cookie-extra">Nada do que você conversa comigo em sessão passa por aqui. </span>' +
       '<a href="' + raiz + 'privacidade/">Política de privacidade</a></p>' +
       '<div class="cookie-actions">' +
       '<button type="button" class="btn btn-sm" data-consent="granted">Aceitar</button>' +

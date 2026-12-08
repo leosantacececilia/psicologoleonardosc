@@ -422,7 +422,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cookie-banner .btn { border: 0; cursor: pointer; }
 .cookie-banner .btn-navy { background: transparent; color: #FFF8E9; border: 2px solid var(--band-ink-2); }
 .cookie-banner .btn-navy:hover { background: rgba(255, 248, 233, .08); }
-@media (max-width: 600px) { .cookie-banner { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 600px) {
+  /* No celular: aviso compacto, para não cobrir o botão "Vamos conversar" do topo */
+  .cookie-banner { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); gap: 10px; padding: 14px 16px; border-radius: 18px; }
+  .cookie-extra { display: none; }
+  /* Enquanto o aviso está aberto, o botão flutuante sai; o "Vamos conversar" do topo continua visível */
+  body:has(.cookie-banner) .fab { display: none; }
+  .cookie-banner p { font-size: .84rem; line-height: 1.45; }
+  .cookie-actions { flex-wrap: nowrap; }
+  .cookie-banner .btn { min-height: 40px; padding: 0 18px; font-size: .9rem; flex: 1; justify-content: center; }
+}
 .foot-nav .foot-legal { margin-left: auto; opacity: .85; }
 
 /* ---------- Menu no celular (abaixo de 980 px; sem JavaScript) ---------- */
