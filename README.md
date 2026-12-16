@@ -16,7 +16,19 @@ No GitHub, abra o `index.html`, clique no **lápis (Edit)**, altere o texto e cl
 
 - **Páginas:** `index.html` (início), `tcc-online/index.html`, `burnout-trabalho/index.html`, `ansiedade-trabalho/index.html`, `tdah-adulto/index.html`, `depressao/index.html`, `ansiedade/index.html` (ansiedade em geral), `psicologo-rio-de-janeiro/index.html` (Rio, só online), `como-funciona/index.html` e `privacidade/index.html`. Os textos de cada página estão no arquivo dela, na ordem em que aparecem.
 - **Cores e fontes:** ficam em `estilo.css`, usado por todas as páginas.
-- **WhatsApp:** procure por `wa.me`. Cada página tem uma mensagem automática própria ("Vi a página sobre burnout…", "Li a página Como funciona…"), para você saber de onde veio cada contato. A da página inicial (e da página de erro 404) é "Olá, Leonardo! Vim pelo seu site e gostaria de saber como funciona a terapia e os horários disponíveis."
+- **WhatsApp:** procure por `wa.me`. As mensagens automáticas são neutras: não citam o tema da página nem o que a pessoa sente. Cada página tem uma redação levemente diferente, para você saber de onde veio o contato:
+  | Página | Mensagem |
+  |---|---|
+  | início e página 404 | Olá, Leonardo! Vim pelo seu site e gostaria de saber como funciona a terapia e os horários disponíveis. |
+  | `tcc-online/` | Olá, Leonardo! Encontrei seu site e gostaria de saber como funciona a terapia e os horários disponíveis. |
+  | `burnout-trabalho/` | Oi, Leonardo! Encontrei seu site e queria saber como funciona a terapia e os horários disponíveis. |
+  | `ansiedade/` | Olá, Leonardo! Vi seu site e gostaria de saber como funciona a terapia e os horários disponíveis. |
+  | `ansiedade-trabalho/` | Oi, Leonardo! Vi seu site e queria saber como funciona a terapia e os horários disponíveis. |
+  | `tdah-adulto/` | Olá, Leonardo! Cheguei pelo seu site e gostaria de saber como funciona a terapia e os horários disponíveis. |
+  | `depressao/` | Oi, Leonardo! Cheguei pelo seu site e queria saber como funciona a terapia e os horários disponíveis. |
+  | `psicologo-rio-de-janeiro/` | Olá, Leonardo! Achei seu site e gostaria de saber como funciona a terapia e os horários disponíveis. |
+  | `como-funciona/` | Oi, Leonardo! Li seu site e queria saber os horários disponíveis para começar. |
+  | `privacidade/` | Olá, Leonardo! Estive no seu site e tenho uma dúvida. |
 - **Medição:** Google Analytics 4 ligado (ID `G-DWHYNK1SP9`, em `GOOGLE_TAG_ID` no `consent.js`). `site.js` registra o clique nos botões de WhatsApp (evento `whatsapp_click`, com página e posição do botão, sem dados pessoais). O aviso de cookies aparece na primeira visita, e a tag só carrega depois do "Aceitar".
 - **Privacidade:** a política está em `privacidade/index.html`. Se incluir uma ferramenta nova no site, atualize a política e a data no fim dela.
 - **Search Console:** propriedade "Prefixo do URL" (`https://psicologoleonardosc.com/`), verificada pela meta tag `google-site-verification` no `index.html`, logo abaixo do `canonical`. Não apague essa linha, ou a verificação cai. O `sitemap.xml` lista as páginas públicas: ao criar ou mudar uma página, inclua-a ali e atualize o `lastmod`.
