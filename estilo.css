@@ -237,6 +237,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .triangle { width: 100%; max-width: 420px; justify-self: center; margin: 0; }
 .triangle svg { width: 100%; height: auto; display: block; overflow: visible; }
 .triangle figcaption { margin-top: 18px; font-size: .95rem; color: var(--band-ink-2); text-align: center; }
+.prose .triangle { display: block; max-width: 440px; margin: 8px auto; padding: 28px 28px 22px; border-radius: 24px; background: var(--band); }
 .tri-line { stroke: #C3CFD3; stroke-width: 1.8; fill: none; }
 .tri-head { fill: #C3CFD3; }
 .tri-verb { font-family: var(--display); font-weight: 800; font-size: 21px; fill: #0E3244; }
