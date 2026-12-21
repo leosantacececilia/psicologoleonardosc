@@ -217,6 +217,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .training small { display: block; color: var(--ink-3); font-size: .86rem; }
 @media (max-width: 860px) {
   .about .wrap { grid-template-columns: 1fr; }
+  .about-photo { order: 2; } /* no celular o texto vem antes: a foto da abertura está logo acima */
   .about-photo { position: static; max-width: 340px; }
   .about { overflow-x: clip; } /* a moldura amarela (::before) avançava 18px além da borda em telas de 360px, criando rolagem lateral */
 }
