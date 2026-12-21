@@ -15,7 +15,7 @@ Site profissional publicado em **https://psicologoleonardosc.com** pelo GitHub P
 No GitHub, abra o `index.html`, clique no **lápis (Edit)**, altere o texto e clique em **Commit changes**. O site atualiza em cerca de 1 minuto.
 
 - **Páginas:** `index.html` (início), `tcc-online/index.html`, `burnout-trabalho/index.html`, `ansiedade-trabalho/index.html`, `tdah-adulto/index.html`, `depressao/index.html`, `ansiedade/index.html` (ansiedade em geral), `psicologo-rio-de-janeiro/index.html` (Rio, só online), `como-funciona/index.html` e `privacidade/index.html`. Os textos de cada página estão no arquivo dela, na ordem em que aparecem.
-- **Cores e fontes:** ficam em `estilo.css`, usado por todas as páginas.
+- **Cores e fontes:** ficam em `estilo.css`, usado por todas as páginas. Os arquivos das fontes (Karla e Baloo Thambi 2, licença OFL) estão em `fontes/`.
 - **WhatsApp:** procure por `wa.me`. As mensagens automáticas são neutras: não citam o tema da página nem o que a pessoa sente. Cada página tem uma redação levemente diferente, para você saber de onde veio o contato:
   | Página | Mensagem |
   |---|---|
@@ -36,7 +36,7 @@ No GitHub, abra o `index.html`, clique no **lápis (Edit)**, altere o texto e cl
 
 ## Cuidados éticos (CFP) já aplicados
 
-- Nome profissional e CRP visíveis no topo, junto à foto e no rodapé
+- Nome profissional e CRP visíveis no topo, junto à foto e no rodapé; nome completo (Leonardo Amaral de Santa Cecília) no rodapé de todas as páginas
 - Sem preço usado como propaganda (os valores são passados pelo WhatsApp)
 - Sem depoimentos de pacientes e sem promessa de resultado
 - Aviso de que o site não é serviço de emergência (sem números de crise; urgência e emergência são combinadas no primeiro contato, conforme a Res. CFP 09/2024)

@@ -1,3 +1,10 @@
+/* Fontes guardadas no próprio site (licença OFL: https://scripts.sil.org/OFL) */
+@font-face { font-family: "Karla"; src: url("fontes/karla.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Baloo Thambi 2"; src: url("fontes/baloo-thambi-2.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
+/* Letras provisórias com as mesmas medidas, para o texto não mudar de altura quando a fonte chega */
+@font-face { font-family: "Karla prov"; src: local("Arial"), local("Liberation Sans"); size-adjust: 101.59%; ascent-override: 90.26%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: "Baloo prov"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 700 800; size-adjust: 94.41%; ascent-override: 114.19%; descent-override: 51.48%; line-gap-override: 0%; }
+
 /* Estilos do site · Leonardo Santa Cecília (usado pela home e pelas páginas por tema) */
 
 /* ---------- Tokens (Manual de Marca) ---------- */
@@ -22,8 +29,8 @@
   --band-line: rgba(255, 248, 233, .16);
   --sym-base: #0E3244;
   --shadow: 0 1px 2px rgba(14, 50, 68, .08), 0 18px 40px -18px rgba(14, 50, 68, .35);
-  --display: "Baloo Thambi 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
-  --sans: "Karla", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Baloo Thambi 2", "Baloo prov", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --sans: "Karla", "Karla prov", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --maxw: 1120px;
   --gutter: clamp(16px, 4.5vw, 36px);
 }
