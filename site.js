@@ -37,4 +37,28 @@
   if (!menu) return;
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.removeAttribute('open'); });
   document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.removeAttribute('open'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.open) { menu.removeAttribute('open'); menu.querySelector('summary').focus(); }
+  });
+  menu.addEventListener('focusout', function (e) { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.removeAttribute('open'); });
+})();
+
+/* 4) Botão flutuante: some enquanto outro botão de WhatsApp (fora o do topo) está na tela. */
+(function () {
+  var fab = document.querySelector('.fab');
+  var alvos = [].slice.call(document.querySelectorAll('.btn[data-wa]:not([data-wa="cabecalho"])'));
+  // no celular, também some nas perguntas frequentes, para não cobrir o "+"
+  var faq = document.querySelector('.faq-list');
+  if (faq && window.matchMedia('(max-width: 860px)').matches) alvos.push(faq);
+  if (!fab || !alvos.length || !('IntersectionObserver' in window)) return;
+  var visiveis = [];
+  var obs = new IntersectionObserver(function (itens) {
+    itens.forEach(function (x) {
+      var i = visiveis.indexOf(x.target);
+      if (x.isIntersecting && i < 0) visiveis.push(x.target);
+      if (!x.isIntersecting && i >= 0) visiveis.splice(i, 1);
+    });
+    fab.classList.toggle('fab-oculto', visiveis.length > 0);
+  });
+  for (var i = 0; i < alvos.length; i++) obs.observe(alvos[i]);
 })();

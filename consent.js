@@ -47,9 +47,21 @@
     if (escolha === 'granted') {
       comando('consent', 'update', { analytics_storage: 'granted' });
       carregarTag();
-    } else if (CARREGAR_SEM_CONSENTIMENTO) {
-      carregarTag();
+    } else {
+      comando('consent', 'update', { analytics_storage: 'denied' });
+      if (CARREGAR_SEM_CONSENTIMENTO) { carregarTag(); }
     }
+  }
+
+  /* Quem já tinha aceitado e agora recusa: apaga os cookies _ga e para a medição na hora. */
+  function revogar() {
+    var host = location.hostname, dominios = ['', '; domain=' + host, '; domain=.' + host.replace(/^www\./, '')];
+    document.cookie.split(';').forEach(function (c) {
+      var nome = c.split('=')[0].trim();
+      if (nome.indexOf('_ga') !== 0) return;
+      dominios.forEach(function (d) { document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+    });
+    if (carregada) { location.reload(); }
   }
 
   function montarAviso() {
@@ -58,11 +70,11 @@
     div.id = 'aviso-cookies'; div.className = 'cookie-banner';
     div.setAttribute('role', 'region'); div.setAttribute('aria-label', 'Aviso de cookies');
     div.innerHTML =
-      '<p>Uso cookies de estatística (Google Analytics) só para entender quais páginas ajudam mais. ' +
+      '<p>Posso usar cookies para saber quais páginas ajudam mais? ' +
       '<span class="cookie-extra">Nada do que você conversa comigo em sessão passa por aqui. </span>' +
-      '<a href="' + raiz + 'privacidade/">Política de privacidade</a></p>' +
+      '<a href="' + raiz + 'privacidade/" aria-label="Saiba mais na política de privacidade">Saiba mais</a></p>' +
       '<div class="cookie-actions">' +
-      '<button type="button" class="btn btn-sm" data-consent="granted">Aceitar</button>' +
+      '<button type="button" class="btn btn-sm btn-navy" data-consent="granted">Aceitar</button>' +
       '<button type="button" class="btn btn-sm btn-navy" data-consent="denied">Recusar</button>' +
       '</div>';
     document.body.appendChild(div);
@@ -71,6 +83,7 @@
       botoes[i].addEventListener('click', function () {
         var v = this.getAttribute('data-consent');
         gravar(v); aplicar(v); div.parentNode.removeChild(div);
+        if (v === 'denied') { revogar(); }
       });
     }
   }

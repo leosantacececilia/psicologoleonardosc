@@ -16,6 +16,7 @@ No GitHub, abra o `index.html`, clique no **lápis (Edit)**, altere o texto e cl
 
 - **Páginas:** `index.html` (início), `tcc-online/index.html`, `burnout-trabalho/index.html`, `ansiedade-trabalho/index.html`, `tdah-adulto/index.html`, `depressao/index.html`, `ansiedade/index.html` (ansiedade em geral), `psicologo-rio-de-janeiro/index.html` (Rio, só online), `brasileiros-no-exterior/index.html`, `como-funciona/index.html` e `privacidade/index.html`. Os textos de cada página estão no arquivo dela, na ordem em que aparecem.
 - **Cores e fontes:** ficam em `estilo.css`, usado por todas as páginas. Os arquivos das fontes (Karla e Baloo Thambi 2, licença OFL) estão em `fontes/`.
+- **Botões de WhatsApp:** verdes em todo o site (variável `--wa` em `estilo.css`); o do topo é só contorno, e o do cartão laranja de contato é azul-marinho com ícone verde. O laranja fica para a identidade.
 - **WhatsApp:** procure por `wa.me`. As mensagens automáticas são neutras: não citam o tema da página nem o que a pessoa sente. Cada página tem uma redação levemente diferente, para você saber de onde veio o contato:
   | Página | Mensagem |
   |---|---|

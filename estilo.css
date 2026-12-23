@@ -437,7 +437,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .cookie-banner { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); gap: 10px; padding: 14px 16px; border-radius: 18px; }
   .cookie-extra { display: none; }
   /* Enquanto o aviso está aberto, o botão flutuante sai; o "Vamos conversar" do topo continua visível */
-  body:has(.cookie-banner) .fab { display: none; }
   .cookie-banner p { font-size: .84rem; line-height: 1.45; }
   .cookie-actions { flex-wrap: nowrap; }
   .cookie-banner .btn { min-height: 40px; padding: 0 18px; font-size: .9rem; flex: 1; justify-content: center; }
@@ -467,3 +466,130 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .brand svg { display: none; }
   .site-header .btn-sm { padding: 0 11px; }
 }
+
+/* =========================================================
+   Ajustes de dez/2026: primeira tela, cookies e botões
+   ========================================================= */
+/* WhatsApp em verde: tudo que abre a conversa usa a mesma cor. O laranja fica para a identidade. */
+:root { --wa: #25D366; --wa-hover: #3FDD7B; }
+.btn[data-wa], .fab { background: var(--wa); color: #0E3244; }
+.btn[data-wa]:hover, .fab:hover { background: var(--wa-hover); }
+/* No cartão laranja de contato o verde brigaria com o fundo: botão azul-marinho com ícone verde */
+.btn-navy[data-wa] { background: #0E3244; color: #FFF8E9; }
+.btn-navy[data-wa]:hover { background: #17485F; }
+.btn-navy[data-wa] svg, .site-header .btn-sm svg { color: var(--wa); }
+/* Um botão cheio por tela: o do topo vira contorno */
+.site-header .btn-sm[data-wa] { background: transparent; color: var(--band-ink); box-shadow: inset 0 0 0 2px var(--band-ink-2); }
+.site-header .btn-sm[data-wa]:hover { background: rgba(255, 248, 233, .1); }
+.fab { transition: transform .2s ease, background-color .2s ease, opacity .2s ease, visibility .2s; }
+.fab-oculto { opacity: 0; visibility: hidden; }
+
+/* Abertura da home: botão logo depois do título */
+.hero-hint { flex: 1 1 100%; max-width: 27rem; font-size: 1.05rem; line-height: 1.5; color: var(--ink); }
+.hero .lead { font-size: clamp(1.06rem, 1.4vw, 1.15rem); }
+.hero { padding-top: clamp(24px, 4.4vw, 56px); }
+
+/* No celular a foto, o nome e o CRP abrem a página */
+@media (max-width: 860px) {
+  .hero { padding-bottom: 48px; }
+  .hero .wrap, .hero-copy { gap: 16px; }
+  .hero .label { display: none; }
+  .hero .art { order: -1; margin: 0; width: auto; justify-self: start; display: flex; align-items: center; gap: 20px; max-width: none; aspect-ratio: auto; border-radius: 0; background: none; overflow: visible; }
+  .hero .art .curve, .hero .art .ball { display: none; }
+  .hero .art img { position: static; flex: none; width: 112px; height: 112px; aspect-ratio: 1; object-position: 50% 22%; border-radius: 26px; box-shadow: -7px 7px 0 var(--yellow); margin-left: 7px; }
+  .hero .nameplate { position: static; padding: 0; background: none; box-shadow: none; color: var(--ink); gap: 3px; }
+  .hero .nameplate strong { font-size: 1.2rem; letter-spacing: 0; }
+  .hero .nameplate span { font-size: .95rem; color: var(--ink-2); }
+  .hero-actions { width: 100%; gap: 12px; }
+}
+@media (max-width: 560px) {
+  .hero h1 { font-size: clamp(2rem, 9.6vw, 2.5rem); }
+  .hero-actions .btn, .contact-copy .btn { width: 100%; padding-inline: 12px; }
+}
+
+/* Aviso de cookies: faixa fina no rodapé da tela, com os dois botões iguais */
+.cookie-banner { left: 0; right: 0; bottom: 0; max-width: none; margin: 0; border: 0; border-top: 1px solid var(--band-line); border-radius: 0; display: flex; align-items: center; justify-content: center; gap: 12px 28px; padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); box-shadow: none; }
+.cookie-actions { flex: none; flex-wrap: nowrap; }
+.cookie-banner .btn { min-height: 44px; }
+@media (max-width: 600px) {
+  .cookie-banner { bottom: 0; border-radius: 0; gap: 12px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)) 18px; }
+  .cookie-banner p { flex: 1; }
+  .cookie-actions { gap: 8px; }
+  .cookie-banner .btn { min-height: 44px; padding: 0 13px; }
+}
+@media (min-width: 601px) { .cookie-banner p { font-size: .88rem; } .hero { padding-top: clamp(24px, 4vw, 46px); } }
+@media (max-width: 860px) { .hero .art { margin-bottom: 6px; } }
+/* Telas baixas, como a do iPhone SE: tudo até o botão cabe acima do aviso */
+@media (max-width: 560px) and (max-height: 610px) {
+  .hero { padding-top: 16px; }
+  .hero .wrap, .hero-copy { gap: 12px; }
+  .hero .art { margin-bottom: 4px; }
+  .hero .art img { width: 80px; height: 80px; border-radius: 20px; }
+  .hero h1 { font-size: 1.95rem; }
+}
+@media (max-width: 340px) { .cookie-banner { padding-inline: 12px 8px; gap: 8px; } .cookie-actions { gap: 6px; } .cookie-banner .btn { padding: 0 9px; } }
+@media (max-width: 380px) { .contact-copy .btn, .hero-actions .btn { font-size: 1rem; gap: 8px; } }
+@media (max-width: 340px) { .contact-copy .btn { font-size: .9rem; } .hero .nameplate strong { font-size: 1.05rem; } .hero .art { gap: 14px; } }
+
+/* Alinhamento e leitura (dez/2026) */
+.hero .art { margin-inline: 0; margin-top: 0; } /* a margem padrão de figure deixava a foto 40px para dentro da coluna */
+.hero-links { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+.brand-sub { font-size: .78rem; letter-spacing: .07em; }
+.contact-list small { font-size: .78rem; }
+.foot-nav .foot-legal { margin-left: 0; }
+@media (max-width: 380px) { .page-hero .btn, .cta-band .btn { font-size: 1rem; padding-inline: 20px; } }
+@media (max-width: 340px) { .page-hero .btn, .cta-band .btn { font-size: .9rem; padding-inline: 14px; gap: 7px; } }
+@media (min-width: 981px) and (max-width: 1120px) { .brand-sub { font-size: .7rem; letter-spacing: .04em; white-space: nowrap; } .site-header .nav { gap: 18px; } }
+@media (min-width: 341px) and (max-width: 400px) { .cta-band .btn { font-size: 1rem; padding-inline: 20px; } }
+/* Áreas de toque maiores no celular */
+@media (max-width: 860px) {
+  .foot-nav { gap: 0 22px; }
+  .foot-nav a { padding-block: 9px; }
+  .link-arrow { padding-block: 8px 6px; }
+}
+@media (max-width: 560px) { .site-header .btn-sm, .menu-m summary { min-height: 44px; } .menu-m summary { min-width: 44px; } }
+
+/* Legendas do triângulo da TCC legíveis no celular */
+.triangle .tri-word { font-size: 18px; letter-spacing: 0; text-transform: none; }
+
+/* =========================================================
+   Revisão visual final (dez/2026)
+   ========================================================= */
+/* 1. Botão do cartão azul e da abertura alinhados às margens no celular */
+@media (max-width: 600px) { .cta-band .inner { padding: 32px 20px; } }
+@media (max-width: 560px) { .page-hero .btn, .cta-band .btn { width: 100%; padding-inline: 12px; } }
+@media (max-width: 340px) { .page-hero .btn, .cta-band .btn { padding-inline: 8px; } }
+/* 2. Abertura das páginas internas mais curta no celular */
+@media (max-width: 560px) { .page-hero { padding-top: 24px; } .page-hero .wrap { gap: 14px; } }
+.hero-id { display: flex; align-items: center; gap: 14px; font-size: .95rem; line-height: 1.35; color: var(--ink-2); }
+.hero-id img { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; object-position: 50% 22%; }
+.hero-id strong { display: block; font-family: var(--display); font-weight: 800; font-size: 1.08rem; color: var(--ink); }
+/* 5. Curva amarela atrás do texto */
+@media (max-width: 860px) { .contact-card .curve { display: none; } }
+/* 7. Recorte da foto e respiro */
+.who img { object-position: 50% 22%; }
+@media (min-width: 601px) { .who { gap: 34px; } }
+/* 6. Quadradinho do ícone na versão escura */
+@media (prefers-color-scheme: dark) { .area .tile { background: var(--surface-2); } }
+/* 8a. Nome no topo em duas linhas */
+@media (max-width: 383px) { .site-header .wrap, .site-header .brand { gap: 8px; } .site-header .btn-sm { padding: 0 9px; } }
+/* 8b. Rodapé em duas colunas */
+@media (max-width: 560px) { .foot-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; } }
+.page-hero .hero-id { margin-top: 2px; }
+.reassure { border-left: 0; }
+/* Logo visível também em telas de 345 a 368 px, comuns em Android */
+@media (min-width: 345px) and (max-width: 368px) {
+  .site-header .wrap { gap: 6px; }
+  .site-header .brand svg { display: block; width: 27px; height: 32px; }
+  .site-header .brand { gap: 6px; }
+  .site-header .brand-name { font-size: .84rem; letter-spacing: .04em; }
+  .site-header .btn-sm { font-size: .84rem; padding: 0 9px; }
+}
+
+/* Usabilidade e acessibilidade (dez/2026) */
+body:has(.cookie-banner) .fab { display: none; }
+html:has(.cookie-banner) { scroll-padding-bottom: 110px; }
+main .btn { white-space: normal; max-width: 100%; text-align: center; }
+main :focus-visible { outline-color: var(--ink); }
+.contact-card :focus-visible { outline-color: #0E3244; }
+.cta-band :focus-visible, .site-header :focus-visible, .site-footer :focus-visible, .cookie-banner :focus-visible { outline-color: var(--yellow); }
