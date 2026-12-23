@@ -15,6 +15,7 @@ Site profissional publicado em **https://psicologoleonardosc.com** pelo GitHub P
 No GitHub, abra o `index.html`, clique no **lápis (Edit)**, altere o texto e clique em **Commit changes**. O site atualiza em cerca de 1 minuto.
 
 - **Páginas:** `index.html` (início), `tcc-online/index.html`, `burnout-trabalho/index.html`, `ansiedade-trabalho/index.html`, `tdah-adulto/index.html`, `depressao/index.html`, `ansiedade/index.html` (ansiedade em geral), `psicologo-rio-de-janeiro/index.html` (Rio, só online), `brasileiros-no-exterior/index.html`, `como-funciona/index.html` e `privacidade/index.html`. Os textos de cada página estão no arquivo dela, na ordem em que aparecem.
+- **Versão dos arquivos:** as páginas chamam `estilo.css`, `site.js` e `consent.js` com `?v=data`. Ao mudar um deles, atualize essa data em todas as páginas, para o navegador não usar o arquivo antigo.
 - **Cores e fontes:** ficam em `estilo.css`, usado por todas as páginas. Os arquivos das fontes (Karla e Baloo Thambi 2, licença OFL) estão em `fontes/`.
 - **Botões de WhatsApp:** verdes em todo o site (variável `--wa` em `estilo.css`); o do topo é só contorno, e o do cartão laranja de contato é azul-marinho com ícone verde. O laranja fica para a identidade.
 - **WhatsApp:** procure por `wa.me`. As mensagens automáticas são neutras: não citam o tema da página nem o que a pessoa sente. Cada página tem uma redação levemente diferente, para você saber de onde veio o contato:
