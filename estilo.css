@@ -321,8 +321,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .foot-brand svg { width: 54px; height: 64px; flex: none; --sym-line: #FFF8E9; --sym-base: transparent; }
 .foot-brand .brand-name { font-size: 1.3rem; }
 .foot-brand p { font-size: .92rem; color: var(--band-ink-2); line-height: 1.55; margin-top: 4px; }
-.crisis { font-size: .95rem; color: var(--band-ink-2); padding: 16px 18px; border-radius: 16px; border: 1px solid var(--band-line); }
-.crisis strong { color: #FFF8E9; font-weight: 700; }
 .copyright { grid-column: 1 / -1; font-size: .85rem; color: #9AABB2; }
 @media (max-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr; } }
 
@@ -593,3 +591,10 @@ main .btn { white-space: normal; max-width: 100%; text-align: center; }
 main :focus-visible { outline-color: var(--ink); }
 .contact-card :focus-visible { outline-color: #0E3244; }
 .cta-band :focus-visible, .site-header :focus-visible, .site-footer :focus-visible, .cookie-banner :focus-visible { outline-color: var(--yellow); }
+
+/* Topo entre celular e tablet: nome em duas linhas e sem a linha do CRP, para não cortar */
+@media (min-width: 421px) and (max-width: 700px) {
+  .brand-sub { display: none; }
+  .site-header .brand-name span { display: block; }
+  .site-header .brand-name { line-height: 1.05; }
+}
