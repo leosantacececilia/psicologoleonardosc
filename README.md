@@ -32,6 +32,9 @@ No GitHub, abra o `index.html`, clique no **lápis (Edit)**, altere o texto e cl
   | `brasileiros-no-exterior/` | Olá, Leonardo! Conheci seu site e gostaria de saber como funciona a terapia e os horários disponíveis. |
   | `como-funciona/` | Oi, Leonardo! Li seu site e queria saber os horários disponíveis para começar. |
   | `privacidade/` | Olá, Leonardo! Estive no seu site e tenho uma dúvida. |
+  | qualquer página, para quem veio de anúncio | Olá, Leonardo! Vi seu anúncio e gostaria de saber como funciona a terapia e os horários disponíveis. |
+
+  A última linha só vale quando o endereço traz `utm_source=google&utm_medium=cpc` (o sufixo de URL da campanha) e continua valendo nas outras páginas que a pessoa abrir pelos links do site (`origem=anuncio`). A troca é feita no item 5 do `site.js`, sem cookie. Sem anúncio no ar, nada muda.
 - **Medição:** Google Analytics 4 ligado (ID `G-DWHYNK1SP9`, em `GOOGLE_TAG_ID` no `consent.js`). `site.js` registra o clique nos botões de WhatsApp (evento `whatsapp_click`, com página e posição do botão, sem dados pessoais). O aviso de cookies aparece na primeira visita, e a tag só carrega depois do "Aceitar".
 - **Privacidade:** a política está em `privacidade/index.html`. Se incluir uma ferramenta nova no site, atualize a política e a data no fim dela.
 - **Search Console:** propriedade "Prefixo do URL" (`https://psicologoleonardosc.com/`), verificada pela meta tag `google-site-verification` no `index.html`, logo abaixo do `canonical`. Não apague essa linha, ou a verificação cai. O `sitemap.xml` lista as páginas públicas: ao criar ou mudar uma página, inclua-a ali e atualize o `lastmod`.

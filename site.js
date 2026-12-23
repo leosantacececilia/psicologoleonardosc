@@ -62,3 +62,34 @@
   });
   for (var i = 0; i < alvos.length; i++) obs.observe(alvos[i]);
 })();
+
+/* 5) Quem chega por anúncio do Google (endereço com utm_medium=cpc): a mensagem pronta do WhatsApp
+      diz "Vi seu anúncio". Os links internos levam "origem=anuncio", para valer também nas outras
+      páginas. Só lê o endereço da página: não grava cookie nem envia dado a ninguém. */
+(function () {
+  var MENSAGEM = 'Olá, Leonardo! Vi seu anúncio e gostaria de saber como funciona a terapia e os horários disponíveis.';
+  if (typeof URLSearchParams !== 'function' || typeof URL !== 'function') return;
+  var busca = new URLSearchParams(location.search);
+  var doAnuncio = busca.get('origem') === 'anuncio' ||
+    (busca.get('utm_source') === 'google' && busca.get('utm_medium') === 'cpc');
+  if (!doAnuncio) return;
+
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i], href = a.getAttribute('href');
+    if (href.indexOf('https://wa.me/') === 0) {
+      a.setAttribute('href', href.split('?')[0] + '?text=' + encodeURIComponent(MENSAGEM));
+      continue;
+    }
+    if (href.charAt(0) === '#') continue;
+    var destino;
+    try { destino = new URL(a.href); } catch (e) { continue; }
+    if (destino.origin !== location.origin) continue;
+    if (destino.pathname === location.pathname && destino.hash) {
+      a.setAttribute('href', destino.hash); // âncora da própria página: não recarrega
+      continue;
+    }
+    destino.searchParams.set('origem', 'anuncio');
+    a.setAttribute('href', destino.href);
+  }
+})();
